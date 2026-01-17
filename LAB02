@@ -1,0 +1,35 @@
+secretword = "house"
+guessedletters = ""
+attempts = 6
+
+print("Welcome to Hangman 2.0")
+print("You have 6 attempts")
+
+while attempts > 0:
+    display = ""
+
+    for letter in secretword:
+        if letter in guessedletters:
+            display = display + letter
+        else:
+            display = display + "_"
+
+    print("Word : ", display)
+    print("Attempts left : ", attempts)
+
+    if display == secretword:
+        print("Congrats, you win")
+        break
+    guess = input("Enter a letter : ").lower()
+
+    if guess in guessedletters:
+        print("You already guessed that letter")
+        continue
+    guessedletters = guessedletters + guess
+
+    if guess not in secretword:
+        attempts = attempts - 1
+        print("Wrong gueess")
+
+    if attempts == 0:
+        print ("Game over!")
